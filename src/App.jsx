@@ -7,9 +7,9 @@ const initialLang = () => {
     const saved = localStorage.getItem("lang");
     if (content[saved]) return saved;
   } catch {
-    // Sin almacenamiento disponible: se usa el idioma del navegador.
+    // Sin almacenamiento disponible: se usa el español.
   }
-  return navigator.language.startsWith("es") ? "es" : "en";
+  return "es";
 };
 
 function App() {

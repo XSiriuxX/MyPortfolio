@@ -7,7 +7,6 @@ import horizonResumen from "../Extras/horizon-resumen.webp";
 import glamour from "../Extras/glamourglow.webp";
 import videogames from "../Extras/videogamesimage.webp";
 import pets from "../Extras/petsdesign.webp";
-import rick from "../Extras/rickandmorty.webp";
 
 export const profile = {
   name: "Giovanni Céspedes",
@@ -24,7 +23,7 @@ export const content = {
     title: "Giovanni Céspedes | Desarrollador Full Stack Angular y Java",
     nav: {
       menu: "Abrir o cerrar el menú",
-      language: "Switch to English",
+      language: "ES, switch to English",
       home: "Inicio",
       experience: "Experiencia",
       skills: "Tecnologías",
@@ -148,13 +147,6 @@ export const content = {
           tech: ["Figma", "Wireframes", "Prototipo"],
           design: "https://www.figma.com/design/S73jIGJYuikvxmxj2pnRBn/PETS?node-id=0-1",
         },
-        {
-          name: "Rick and Morty",
-          img: rick,
-          description: "Mi primer proyecto full stack del bootcamp: buscador de personajes con favoritos e inicio de sesión.",
-          tech: ["React", "Node.js", "Express"],
-          code: "https://github.com/XSiriuxX/RickAndMorty-Siriux",
-        },
       ],
     },
     education: {
@@ -186,7 +178,7 @@ export const content = {
     title: "Giovanni Céspedes | Full Stack Developer, Angular and Java",
     nav: {
       menu: "Open or close the menu",
-      language: "Cambiar a español",
+      language: "EN, cambiar a español",
       home: "Home",
       experience: "Experience",
       skills: "Skills",
@@ -309,13 +301,6 @@ export const content = {
           description: "UX/UI design of a pet adoption app, from wireframes to prototype.",
           tech: ["Figma", "Wireframes", "Prototype"],
           design: "https://www.figma.com/design/S73jIGJYuikvxmxj2pnRBn/PETS?node-id=0-1",
-        },
-        {
-          name: "Rick and Morty",
-          img: rick,
-          description: "My first full stack bootcamp project: a character finder with favorites and login.",
-          tech: ["React", "Node.js", "Express"],
-          code: "https://github.com/XSiriuxX/RickAndMorty-Siriux",
         },
       ],
     },

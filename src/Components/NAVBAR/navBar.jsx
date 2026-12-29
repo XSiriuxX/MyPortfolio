@@ -25,7 +25,7 @@ const NavBar = ({ t, lang, onToggleLang }) => {
           ))}
         </ul>
         <button className="lang" onClick={onToggleLang} aria-label={t.language}>
-          {lang === "es" ? "EN" : "ES"}
+          {lang.toUpperCase()}
         </button>
         <button
           className="hamburger"
