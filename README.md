@@ -10,4 +10,4 @@ npm run lint
 ```
 
 Los textos, enlaces y proyectos están en `src/data/content.js`.
-El CV que se descarga es `src/Extras/CV-Giovanni-Cespedes-ES.pdf` o `-EN.pdf`, según el idioma de la página.
+El CV que se descarga es `public/CV-Giovanni-Cespedes-ES.pdf` o `-EN.pdf`, según el idioma de la página.

@@ -38,7 +38,7 @@ const Hero = ({ t, results }) => {
             <a className="button button-main" href="#contact">
               {t.contact}
             </a>
-            <a className="button" href={t.resumeFile.url} download={t.resumeFile.name}>
+            <a className="button" href={`/${t.resumeFile}`} download={t.resumeFile}>
               {t.resume} <FaDownload />
             </a>
             <button className="button" onClick={copyEmail} aria-live="polite">
