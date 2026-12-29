@@ -1,0 +1,32 @@
+.education-list li {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr auto;
+  gap: 0.2rem 2rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.education-list h3 {
+  font: 700 1.1rem / 1.4 var(--title);
+}
+
+.education-date {
+  min-width: 9rem;
+  text-align: right;
+}
+
+.education-languages {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+@media (max-width: 768px) {
+  .education-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .education-date {
+    text-align: left;
+  }
+}

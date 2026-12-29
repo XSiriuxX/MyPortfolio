@@ -1,46 +1,32 @@
-import "./fotter.css";
 import { FaLinkedinIn } from "react-icons/fa";
-
 import { IoLogoWhatsapp } from "react-icons/io";
 import { AiFillGithub } from "react-icons/ai";
+import { profile } from "../../data/content";
+import "./fotter.css";
 
-const Fotter = () => {
-  return (
-    <div id="fotter" className="fotter">
-      <div className="fotter-container">
-        <h2 data-aos="fade-in"> Let&apos;s Talk</h2>
-        <a
-          rel="noreferrer"
-          target="_blank"
-          data-aos="fade-in"
-          href="https://www.linkedin.com/in/giovannicespedes/"
-        >
+const Fotter = ({ t }) => (
+  <footer className="fotter">
+    <div className="wrap">
+      <p>
+        &copy; {new Date().getFullYear()} {profile.name}
+      </p>
+      <a href={profile.source} target="_blank" rel="noreferrer">
+        {t.source}
+      </a>
+      <a href="#home">{t.top}</a>
+      <div className="fotter-icons">
+        <a rel="noreferrer" target="_blank" href={profile.linkedin} aria-label="LinkedIn">
           <FaLinkedinIn />
         </a>
-        <a
-          rel="noreferrer"
-          target="_blank"
-          data-aos="fade-in"
-          href="https://wa.me/955804941"
-        >
+        <a rel="noreferrer" target="_blank" href={profile.whatsapp} aria-label="WhatsApp">
           <IoLogoWhatsapp />
         </a>
-
-        <a
-          rel="noreferrer"
-          target="_blank"
-          data-aos="fade-in"
-          href="https://github.com/XSiriuxX"
-        >
+        <a rel="noreferrer" target="_blank" href={profile.github} aria-label="GitHub">
           <AiFillGithub />
         </a>
-        <div data-aos="fade-up" className="copyright">
-          | Copyright &copy; <span>2024 Siriux&apos;s Portfolio </span> All
-          rights reserved |
-        </div>
       </div>
     </div>
-  );
-};
+  </footer>
+);
 
 export default Fotter;

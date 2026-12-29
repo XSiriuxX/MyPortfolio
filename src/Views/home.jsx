@@ -1,46 +1,27 @@
+import { Analytics } from "@vercel/analytics/react";
 import NavBar from "../Components/NAVBAR/navBar";
 import Hero from "../Components/HERO/hero";
+import Experience from "../Components/EXPERIENCE/experience";
 import Skills from "../Components/SKILLS/skills";
-import Fotter from "../Components/FOTTER/fotter";
 import Works from "../Components/WORKS/works";
+import Education from "../Components/EDUCATION/education";
 import Contact from "../Components/CONTACT/contact";
-import Header from "../Components/HEADER/header";
-import "./home.css";
-import "boxicons";
-import { Analytics } from "@vercel/analytics/react";
+import Fotter from "../Components/FOTTER/fotter";
 
-const Home = () => {
-  function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }
-
-  window.addEventListener("scroll", function () {
-    var scrollTopButton = document.querySelector(".scroll-top");
-    if (this.window.pageYOffset > 200) {
-      scrollTopButton.style.display = "block";
-    } else {
-      scrollTopButton.style.display = "none";
-    }
-  });
-
-  return (
-    <>
-      <Header />
-      <NavBar />
-      <Hero />
-      <Skills />
-      <Works />
-      <Contact />
-      <Fotter />
-      <button className="scroll-top" onClick={scrollToTop}>
-        <box-icon name="up-arrow" type="solid" color="white"></box-icon>
-      </button>
-      <Analytics />
-    </>
-  );
-};
+const Home = ({ t, lang, onToggleLang }) => (
+  <>
+    <NavBar t={t.nav} lang={lang} onToggleLang={onToggleLang} />
+    <main>
+      <Hero t={t.hero} results={t.results} />
+      <Experience t={t.experience} />
+      <Skills t={t.skills} />
+      <Works t={t.works} />
+      <Education t={t.education} />
+      <Contact t={t.contact} />
+    </main>
+    <Fotter t={t.footer} />
+    <Analytics />
+  </>
+);
 
 export default Home;

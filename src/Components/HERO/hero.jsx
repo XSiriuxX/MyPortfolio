@@ -1,123 +1,77 @@
-import { TypeAnimation } from "react-type-animation";
+import { lazy, Suspense, useState } from "react";
 import { AiFillGithub } from "react-icons/ai";
-import {
-  FaLinkedinIn,
-  FaWhatsapp,
-  FaCopy,
-  FaPlus,
-  FaDownload,
-} from "react-icons/fa";
+import { FaLinkedinIn, FaWhatsapp, FaCopy, FaCheck, FaDownload } from "react-icons/fa";
+import { profile } from "../../data/content";
+import Resume from "../../Extras/CV-Giovanni-Cespedes.pdf";
+import Foto from "../../Extras/foto-perfil.webp";
 import "./hero.css";
-import Resume from "../../Extras/CV-GIOVANNICESPEDES-ENG.pdf";
-import Foto from "../../Extras/foto1.png";
 
-const Hero = () => {
-  const email = "giovanni.cespedes@gmail.com";
+const ParticleBackground = lazy(() => import("../PARTICLE/particle"));
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const copyToClipboard = () => {
-    navigator.clipboard
-      .writeText(email)
-      .then(() => {
-        alert("Email copiado");
-      })
-      .catch((err) => {
-        console.error("Error al copiar el texto: ", err);
-      });
+const Hero = ({ t, results }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
   };
 
   return (
     <div id="home" className="hero">
-      <div className="hero-container">
-        <section className="left" data-aos="fade-up">
-          <h2 className="titulo">Hello, I am Giovanni Cespedes</h2>
-
-          <TypeAnimation
-            sequence={[
-              "Web Developer",
-              2000,
-              "Freelancer",
-              2000,
-              "Full Stack",
-              2000,
-              "Frontend Developer",
-              2000,
-            ]}
-            speed={30}
-            wrapper="h1"
-            repeat={Infinity}
-            className="Text"
-          />
-
-          <p data-aos="fade-up" className="description">
-            <span>
-              Systems Engineer and Full Stack Web Developer with a solid
-              problem-solving foundation and extensive systems knowledge.
-              Let&apos;s connect and explore the boundless opportunities where
-              engineering meets web development! 🚀
-            </span>
-          </p>
-
-          <div className="icons ">
-            <ul data-aos="fade-up" data-aos-duration="1500">
-              <li>
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  href="https://github.com/XSiriuxX"
-                >
-                  <AiFillGithub />
-                </a>
-              </li>
-              <li>
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  href="https://www.linkedin.com/in/giovannicespedes/"
-                >
-                  <FaLinkedinIn />
-                </a>
-              </li>
-              <li>
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  href="https://wa.me/955804941"
-                >
-                  <FaWhatsapp />
-                </a>
-              </li>
-            </ul>
+      {!reducedMotion && (
+        <Suspense fallback={null}>
+          <ParticleBackground />
+        </Suspense>
+      )}
+      <div className="wrap hero-grid">
+        <section className="hero-text">
+          <h1>{profile.name}</h1>
+          <p className="hero-role">{t.role}</p>
+          <p className="hero-lead">{t.lead}</p>
+          <p>{t.place}</p>
+          <div className="hero-buttons">
+            <a className="button button-main" href="#contact">
+              {t.contact}
+            </a>
+            <a className="button" href={Resume} download="CV-Giovanni-Cespedes.pdf">
+              {t.resume} <FaDownload />
+            </a>
+            <button className="button" onClick={copyEmail} aria-live="polite">
+              {copied ? t.copied : t.copy} {copied ? <FaCheck /> : <FaCopy />}
+            </button>
           </div>
-
-          <div data-aos="fade-up" className="buttons">
-            <a
-              rel="noreferrer"
-              target="_blank"
-              href="https://www.linkedin.com/in/giovannicespedes/"
-            >
-              <span>Hire Me</span> <FaPlus />
+          <div className="hero-icons">
+            <a rel="noreferrer" target="_blank" href={profile.github} aria-label="GitHub">
+              <AiFillGithub />
             </a>
-            <a href={Resume} download>
-              <span>Resume</span> <FaDownload />
+            <a rel="noreferrer" target="_blank" href={profile.linkedin} aria-label="LinkedIn">
+              <FaLinkedinIn />
             </a>
-            <a
-              onClick={(e) => {
-                e.preventDefault();
-                copyToClipboard();
-              }}
-            >
-              <span>Copy Email</span> <FaCopy />
+            <a rel="noreferrer" target="_blank" href={profile.whatsapp} aria-label="WhatsApp">
+              <FaWhatsapp />
             </a>
           </div>
         </section>
-
-        <section className="right">
-          <div className="image">
-            <img data-aos="fade-up" src={Foto} alt="me" />
-          </div>
-        </section>
+        <img className="hero-photo" src={Foto} alt={t.photo} />
+      </div>
+      <div className="results">
+        <ul className="wrap">
+          {results.map((r) => (
+            <li key={r.value}>
+              <strong>{r.value}</strong>
+              <span>{r.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 };
+
 export default Hero;

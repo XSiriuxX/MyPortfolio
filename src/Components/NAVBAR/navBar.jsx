@@ -1,54 +1,43 @@
 import { useState } from "react";
-import "./navBar.css";
 import { HiMenu } from "react-icons/hi";
 import { RxCross2 } from "react-icons/rx";
-import "boxicons";
+import { BiCodeAlt } from "react-icons/bi";
+import "./navBar.css";
 
-const navItems = [
-  { id: 0, name: "home" },
-  { id: 1, name: "skills" },
-  { id: 2, name: "works" },
-  { id: 3, name: "contact" },
-];
+const sections = ["experience", "skills", "works", "contact"];
 
-const NavBar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(null);
-
-  const toggleNav = (name) => {
-    setIsMenuOpen(!isMenuOpen);
-    setActiveIndex(name === activeIndex ? null : name);
-  };
+const NavBar = ({ t, lang, onToggleLang }) => {
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="navbar">
-      <nav className="container">
-        <a href="#header" className="logo">
-          <box-icon name="code-alt" color="white" size="md"></box-icon>
+    <header className="navbar">
+      <nav className="wrap nav">
+        <a href="#home" className="logo" aria-label={t.home}>
+          <BiCodeAlt />
         </a>
-
-        <button onClick={toggleNav} className="hamburger">
-          {isMenuOpen ? <RxCross2 size={25} /> : <HiMenu size={25} />}
-        </button>
-
-        <ul className={`nav-links-dropdown ${isMenuOpen ? "active" : ""}`}>
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a onClick={toggleNav} href={`#${item.name}`}>
-                {item.name}
+        <ul id="nav-links" className={open ? "nav-links open" : "nav-links"}>
+          {sections.map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={() => setOpen(false)}>
+                {t[id]}
               </a>
             </li>
           ))}
-          <a
-            rel="noreferrer"
-            target="_blank"
-            href="https://www.linkedin.com/in/giovannicespedes/"
-          >
-            HIRE ME
-          </a>
         </ul>
+        <button className="lang" onClick={onToggleLang} aria-label={t.language}>
+          {lang === "es" ? "EN" : "ES"}
+        </button>
+        <button
+          className="hamburger"
+          onClick={() => setOpen(!open)}
+          aria-label={t.menu}
+          aria-expanded={open}
+          aria-controls="nav-links"
+        >
+          {open ? <RxCross2 /> : <HiMenu />}
+        </button>
       </nav>
-    </div>
+    </header>
   );
 };
 

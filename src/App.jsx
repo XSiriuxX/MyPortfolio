@@ -1,20 +1,36 @@
 import { useEffect, useState } from "react";
 import Home from "./Views/home";
-import Loader from "./Helpers/Loader/loader";
+import { content } from "./data/content";
 
-import "./App.css";
+const initialLang = () => {
+  try {
+    const saved = localStorage.getItem("lang");
+    if (content[saved]) return saved;
+  } catch {
+    // Sin almacenamiento disponible: se usa el idioma del navegador.
+  }
+  return navigator.language.startsWith("es") ? "es" : "en";
+};
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [lang, setLang] = useState(initialLang);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 0);
-    return () => clearTimeout(timer);
-  });
+    document.documentElement.lang = lang;
+    document.title = content[lang].title;
+  }, [lang]);
 
-  return <>{loading ? <Loader /> : <Home />}</>;
+  const toggleLang = () => {
+    const next = lang === "es" ? "en" : "es";
+    setLang(next);
+    try {
+      localStorage.setItem("lang", next);
+    } catch {
+      // La elección dura solo esta visita.
+    }
+  };
+
+  return <Home t={content[lang]} lang={lang} onToggleLang={toggleLang} />;
 }
 
 export default App;

@@ -1,31 +1,51 @@
-import "./workcards.css";
 import { RxExternalLink } from "react-icons/rx";
 import { AiOutlineGithub } from "react-icons/ai";
+import Gallery from "./gallery";
+import "./workcards.css";
 
-const WorkCard = ({ name, description, link, git, img }) => {
+const WorkCard = ({ project, labels }) => {
+  const { name, img, description, tech, demo, code, design, role, points, caption, screens } = project;
+  const links = [
+    { href: demo, label: labels.demo, Icon: RxExternalLink },
+    { href: design, label: labels.design, Icon: RxExternalLink },
+    { href: code, label: labels.code, Icon: AiOutlineGithub },
+  ].filter((link) => link.href);
+
   return (
-    <div className="flip-card">
-      <div className="flip-card-inner">
-        <div className="flip-card-front">
-          <h2>{name}</h2>
-          <img src={img} />
-        </div>
-
-        <div className="flip-card-back">
-          <div className="card-links">
-            <a href={link}>
-              <RxExternalLink />
-              <p className="link-text">Demo</p>
-            </a>
-            <a href={git}>
-              <AiOutlineGithub />
-              <p className="link-text">Code</p>
-            </a>
+    <article className={screens ? "work-card work-featured" : "work-card"}>
+      {screens ? (
+        <Gallery project={project} label={labels.screens} />
+      ) : (
+        <img src={img} alt="" width="1000" height="520" loading="lazy" />
+      )}
+      <div>
+        <h3>{name}</h3>
+        {role && <p className="work-role">{role}</p>}
+        <p>{description}</p>
+        {points && (
+          <ul className="work-points">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
+        <ul className="tags">
+          {tech.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        {links.length > 0 && (
+          <div className="work-links">
+            {links.map(({ href, label, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${label}: ${name}`}>
+                <Icon /> {label}
+              </a>
+            ))}
           </div>
-          <p>{description}</p>
-        </div>
+        )}
+        {caption && <p className="work-caption">{caption}</p>}
       </div>
-    </div>
+    </article>
   );
 };
 

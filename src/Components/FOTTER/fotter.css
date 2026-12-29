@@ -1,32 +1,37 @@
 .fotter {
-  padding-block: 3rem;
-  background: linear-gradient(to right, #166735, #1a3243);
-  position: relative;
-  z-index: 2;
-  text-align: center;
+  background: var(--gradient);
 }
 
-.fotter-container {
-  max-width: 800px;
-  margin: 0 auto;
+.fotter .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
 }
 
-.fotter-container h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+.fotter a {
+  padding-block: 0.6rem;
+  text-underline-offset: 4px;
 }
 
-.fotter-container a {
+.fotter a:hover {
+  color: var(--yellow);
+}
+
+.fotter-icons {
+  display: flex;
+  margin-left: auto;
+}
+
+.fotter-icons a {
+  display: flex;
+  padding: 0.6rem;
   font-size: 1.5rem;
-  margin-inline: 1rem;
-  color: #ffffff;
 }
 
-.copyright {
-  margin-top: 0.5rem;
-  font-size: 0.8rem;
-  color: #ffffff;
-}
-
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
+  .fotter-icons {
+    margin-left: -0.6rem;
+  }
 }

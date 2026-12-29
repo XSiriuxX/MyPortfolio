@@ -1,106 +1,61 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
-
-.skills {
-  position: relative;
-  z-index: 2;
-  background-color: #171717;
-  padding-block: 3rem;
-  font-family: "Inter", sans-serif;
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
 }
 
-.skills-container {
+.skills-main {
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: var(--black);
+}
+
+.skills-main h3 {
+  font: 700 1.3rem / 1.3 var(--title);
+}
+
+.skills-main ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  margin-top: 1.8rem;
+}
+
+.skills-main li {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  max-width: 1200px;
-  align-items: center;
-  margin: 0 auto;
-  padding-inline: 2rem;
+  gap: 0.7rem;
+  font-weight: 600;
 }
 
-/* Heading styles */
-.skills-heading {
+.skills-main svg {
+  color: var(--yellow);
+  font-size: 3rem;
+}
+
+.skills-groups {
   display: flex;
-  justify-content: left;
-  position: relative;
-}
-
-.skills-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #ffffff;
-}
-
-.skills-divider {
-  height: 1px;
-  width: 90%;
-  background-color: #ffffff;
-  position: absolute;
-  bottom: 0;
-  margin-left: 7%;
-}
-
-.skills-content {
-  display: flex;
-  gap: 50px;
-  margin-block: 30px;
-}
-
-.descriptioncontainer {
-  width: 60%;
-  display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: space-between;
+  gap: 1.2rem;
 }
 
-.item:first-child {
-  width: 100%;
+.skills-groups dt {
+  font: 700 1.15rem / 1.3 var(--title);
 }
 
-.item {
-  display: flex;
-  flex-direction: column;
-  width: 48%;
-  padding: 20px;
-  margin-block: 10px;
-  background-color: #0e0d0d;
-  border: 1px solid #27272a;
-  border-radius: 14px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  gap: 5px;
-  text-align: justify;
-}
-
-.item:hover h3 {
-  color: #166735;
-}
-
-.skillscontainer {
-  display: flex;
-  flex-direction: column;
-  width: 40%;
-}
-
-.skills-part3 {
-  justify-content: center;
-  gap: 2%;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-@media screen and (max-width: 768px) {
-  .skills-content {
-    flex-direction: column;
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .skillscontainer {
-    width: 100%;
-    padding-left: 20px;
+  .skills-main {
+    padding: 1.5rem 1rem;
   }
 
-  .descriptioncontainer {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  .skills-main svg {
+    font-size: 2.4rem;
   }
 }

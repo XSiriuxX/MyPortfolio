@@ -1,8 +1,13 @@
-# React + Vite
+# Portafolio de Giovanni Céspedes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio personal en español e inglés, hecho con React y Vite.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # desarrollo
+npm run build    # versión de producción
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Los textos, enlaces y proyectos están en `src/data/content.js`.
+El CV que se descarga es `src/Extras/CV-Giovanni-Cespedes.pdf`.
