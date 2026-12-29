@@ -116,6 +116,7 @@ export const content = {
             "Acceso con JWT y tres roles, bitácora de movimientos, 97 pruebas unitarias en el frontend y despliegue automático en Azure.",
           ],
           tech: ["Angular 22", "TypeScript", "Java 21", "Spring Boot 4", "SQL Server", "Docker", "GitHub Actions", "Azure"],
+          demo: "https://horizon-demo-mu.vercel.app/",
           caption: "Clientes y montos inventados para proteger los datos del negocio. El código es privado.",
           screens: [
             { tab: "Cobranza", img: horizonCobranza, text: "Quién debe pagar hoy, cuánto y quién está atrasado. Cada cobro se registra desde la misma lista." },
@@ -279,6 +280,7 @@ export const content = {
             "JWT access with three roles, an audit log, 97 frontend unit tests and automated deployment to Azure.",
           ],
           tech: ["Angular 22", "TypeScript", "Java 21", "Spring Boot 4", "SQL Server", "Docker", "GitHub Actions", "Azure"],
+          demo: "https://horizon-demo-mu.vercel.app/",
           caption: "Clients and amounts are made up to protect the business's data. The interface is in Spanish and the code is private.",
           screens: [
             { tab: "Collections", img: horizonCobranza, text: "Who has to pay today, how much, and who is behind. Each payment is recorded from the same list." },
