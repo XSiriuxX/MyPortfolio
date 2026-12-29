@@ -3,10 +3,11 @@ import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn, FaWhatsapp, FaCopy, FaCheck, FaDownload } from "react-icons/fa";
 import { profile } from "../../data/content";
 import Foto from "../../Extras/foto-perfil.webp";
+import CountUp from "../../Helpers/countUp";
+import { reducedMotion } from "../../Helpers/motion";
 import "./hero.css";
 
 const ParticleBackground = lazy(() => import("../PARTICLE/particle"));
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const Hero = ({ t, results }) => {
   const [copied, setCopied] = useState(false);
@@ -61,9 +62,9 @@ const Hero = ({ t, results }) => {
       </div>
       <div className="results">
         <ul className="wrap">
-          {results.map((r) => (
-            <li key={r.value}>
-              <strong>{r.value}</strong>
+          {results.map((r, i) => (
+            <li key={i}>
+              <CountUp value={r.value} />
               <span>{r.text}</span>
             </li>
           ))}

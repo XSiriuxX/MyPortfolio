@@ -104,3 +104,41 @@
     gap: 1.2rem;
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card {
+    position: relative;
+  }
+
+  .work-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.95rem;
+    border: 1px solid rgb(240 217 10 / 0.35);
+    border-radius: 1.6rem;
+    background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 50%), rgb(240 217 10 / 0.13), transparent) var(--panel);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .work-card:hover::before,
+  .work-card:focus-within::before {
+    opacity: 1;
+  }
+
+  .works-grid {
+    isolation: isolate;
+  }
+
+  .work-card > img {
+    transition: transform 0.25s ease-out, box-shadow 0.25s;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-card:hover > img {
+    transform: perspective(900px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)) scale(1.02);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+  }
+}
