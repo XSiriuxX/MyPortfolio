@@ -5,6 +5,7 @@ import horizonPrestamo from "../Extras/horizon-prestamo.webp";
 import horizonCaja from "../Extras/horizon-caja.webp";
 import horizonResumen from "../Extras/horizon-resumen.webp";
 import glamour from "../Extras/glamourglow.webp";
+import frutita from "../Extras/lafrutita.webp";
 import videogames from "../Extras/videogamesimage.webp";
 import pets from "../Extras/petsdesign.webp";
 
@@ -99,7 +100,7 @@ export const content = {
     },
     works: {
       title: "Proyectos",
-      note: "El código de Caja Ica es privado. Aquí puedes ver mi proyecto más reciente y los de mi formación.",
+      note: "El código de Caja Ica es privado. Aquí puedes ver mi proyecto más reciente, una web para un restaurante y los de mi formación.",
       demo: "Ver demo",
       code: "Ver código",
       design: "Ver diseño",
@@ -123,6 +124,14 @@ export const content = {
             { tab: "Caja", img: horizonCaja, text: "Cuánto dinero hay para prestar, separado entre capital propio y de inversionistas." },
             { tab: "Resumen", img: horizonResumen, text: "Cartera, mora y ganancia del mes, comparadas con el mes anterior." },
           ],
+        },
+        {
+          name: "La Frutita",
+          img: frutita,
+          description: "Página web para el restaurante La Frutita, con catálogo de productos, buscador, filtros, carta y carrito. La desarrollé solo, de la interfaz a la API.",
+          tech: ["Angular 16", "TypeScript", "Tailwind CSS", "Express", "MongoDB"],
+          demo: "https://lafrutita.vercel.app/",
+          caption: "Quedó muy avanzada, pero sin terminar: faltaron fotos e información de la empresa.",
         },
         {
           name: "Glamour Glow",
@@ -254,7 +263,7 @@ export const content = {
     },
     works: {
       title: "Projects",
-      note: "The code from Caja Ica is private. Here you can see my latest project and the ones from my training.",
+      note: "The code from Caja Ica is private. Here you can see my latest project, a restaurant website and the ones from my training.",
       demo: "View demo",
       code: "View code",
       design: "View design",
@@ -278,6 +287,14 @@ export const content = {
             { tab: "Cash", img: horizonCaja, text: "How much money is available to lend, split between own capital and investors." },
             { tab: "Summary", img: horizonResumen, text: "Portfolio, overdue rate and profit for the month, compared with the month before." },
           ],
+        },
+        {
+          name: "La Frutita",
+          img: frutita,
+          description: "Website for the restaurant La Frutita, with a product catalog, search, filters, menu and cart. I built it on my own, from the interface to the API.",
+          tech: ["Angular 16", "TypeScript", "Tailwind CSS", "Express", "MongoDB"],
+          demo: "https://lafrutita.vercel.app/",
+          caption: "Well advanced but unfinished: the company's photos and information were still missing.",
         },
         {
           name: "Glamour Glow",
