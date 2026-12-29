@@ -4,6 +4,8 @@ import horizonMatriz from "../Extras/horizon-matriz.webp";
 import horizonPrestamo from "../Extras/horizon-prestamo.webp";
 import horizonCaja from "../Extras/horizon-caja.webp";
 import horizonResumen from "../Extras/horizon-resumen.webp";
+import cvEs from "../Extras/CV-Giovanni-Cespedes-ES.pdf";
+import cvEn from "../Extras/CV-Giovanni-Cespedes-EN.pdf";
 import glamour from "../Extras/glamourglow.webp";
 import frutita from "../Extras/lafrutita.webp";
 import videogames from "../Extras/videogamesimage.webp";
@@ -37,6 +39,7 @@ export const content = {
       place: "Ica, Perú. Disponible para trabajo remoto o híbrido.",
       contact: "Contáctame",
       resume: "Descargar CV",
+      resumeFile: { url: cvEs, name: "CV-Giovanni-Cespedes-ES.pdf" },
       copy: "Copiar correo",
       copied: "Correo copiado",
       photo: "Giovanni Céspedes con los brazos cruzados",
@@ -200,7 +203,8 @@ export const content = {
       lead: "I build and maintain the core banking applications of Caja Municipal de Ica, a Peruvian savings bank: Angular on the frontend, Java with Spring Boot on the backend and SQL Server for data.",
       place: "Ica, Peru. Available for remote work.",
       contact: "Contact me",
-      resume: "Download CV (Spanish)",
+      resume: "Download CV",
+      resumeFile: { url: cvEn, name: "CV-Giovanni-Cespedes-EN.pdf" },
       copy: "Copy email",
       copied: "Email copied",
       photo: "Giovanni Céspedes with arms crossed",

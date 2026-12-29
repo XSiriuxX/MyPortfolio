@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn, FaWhatsapp, FaCopy, FaCheck, FaDownload } from "react-icons/fa";
 import { profile } from "../../data/content";
-import Resume from "../../Extras/CV-Giovanni-Cespedes.pdf";
 import Foto from "../../Extras/foto-perfil.webp";
 import "./hero.css";
 
@@ -39,7 +38,7 @@ const Hero = ({ t, results }) => {
             <a className="button button-main" href="#contact">
               {t.contact}
             </a>
-            <a className="button" href={Resume} download="CV-Giovanni-Cespedes.pdf">
+            <a className="button" href={t.resumeFile.url} download={t.resumeFile.name}>
               {t.resume} <FaDownload />
             </a>
             <button className="button" onClick={copyEmail} aria-live="polite">
