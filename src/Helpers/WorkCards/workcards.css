@@ -117,7 +117,7 @@
     inset: -0.95rem;
     border: 1px solid rgb(240 217 10 / 0.2);
     border-radius: 1.6rem;
-    background: radial-gradient(10rem circle at var(--x, 50%) var(--y, 50%), rgb(240 217 10 / 0.04), transparent) var(--panel);
+    background: radial-gradient(3rem circle at var(--x, 50%) var(--y, 50%), rgb(240 217 10 / 0.04), transparent) var(--panel);
     opacity: 0;
     transition: opacity 0.3s;
   }

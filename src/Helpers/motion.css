@@ -20,10 +20,10 @@
 .cursor-light {
   position: fixed;
   z-index: 1;
-  top: -6rem;
-  left: -6rem;
-  width: 12rem;
-  height: 12rem;
+  top: -2.5rem;
+  left: -2.5rem;
+  width: 5rem;
+  height: 5rem;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(120 220 150 / 0.07), rgb(120 220 150 / 0.025) 50%, transparent);
   mix-blend-mode: screen;
